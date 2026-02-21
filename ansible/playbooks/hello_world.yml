@@ -3,7 +3,7 @@
 - name: A simple playbook
   hosts: localhost
   vars:
-    name: Mr.T
+    name: Mr.Tmmm
 
   tasks:
 

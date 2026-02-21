@@ -1,7 +1,15 @@
-mlag:
-  enabled: true
-  side_a: true
-  peer_link_int_1: 1
-  peer_link_int_2: 6
+mlag_config:
+  domain_id: 1000
+  vlan:
+    id: 4094
+    name: mlagpeer
+    trunk_group_name: mlagpeer
+  peer_link_id: 1000
+  side_a:
+    ip: 10.0.0.1/30
+    peer_ip: 10.0.0.2
+  side_b:
+    ip: 10.0.0.2/30
+    peer_ip: 10.0.0.1
 
-banner_text: "This banner came from host_vars/s1-leaf1.yml"
+banner_text: "This banner came from group_vars/S1.YML"

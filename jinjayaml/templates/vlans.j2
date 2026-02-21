@@ -4,10 +4,25 @@
 {# CLI Syntax             #}
 {# vlan <vlanID>          #}
 {# name <vlanname>        #}
-
+{% for intf, intf_data in interfaces.items() %}
+interface {{ intf }}
+description {{ intf_data.descr }}
+switchport mode {{ intf_data.mode }}
+{% if intf_data.mode == 'access' %}
+switchport access vlan {{ intf_data.vlan }}
+{% endif %}
+{% endfor %}
 
 {# l3 vlans                            #}
 {# interface vlan <vlanID>             #}
 {# description <description>           #}
 {# ip address <host_ip>                #}
 {# ip virtual-router address <vip>     #}
+{% if svis is defined %}
+{% for l3vlan in svis %}
+interface vlan {{ l3vlan.id }}
+description {{ l3vlan.desc }}
+ip address {{ l3vlan.host_ip }}
+ip virtual-router address {{ l3vlan.vip }}
+{% endfor %}
+{% endif %}
